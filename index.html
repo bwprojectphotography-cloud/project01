@@ -8,7 +8,7 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <title>B.W. PROJECT — Marketing and Media for Chicago Small Businesses</title>
   <meta name="description" content="Video, photography and websites for independent businesses and real estate teams across Chicago — planned, shot, built and delivered. Hand off the creative." />
   <link rel="canonical" href="https://bwprojectphotography-cloud.github.io/project01/" />
@@ -1500,126 +1500,11 @@
       box-shadow: 0 0 0 4px color-mix(in srgb, #22c55e 20%, transparent);
     }
   </style>
-  <style>
-    /* Courier Prime — the B.W. PROJECT typewriter font across the whole site.
-       Bold for display / headings, Regular for body. Same layout, copy,
-       colours and dark theme as before — only the type changes.
-       This block is last so it wins over every earlier font definition
-       (Archivo Black, Manrope, Newsreader, IBM Plex, Source Serif, etc.). */
-    *, *::before, *::after,
-    body, button, input, select, textarea, optgroup {
-      font-family: "Courier Prime", "Courier New", Courier, monospace !important;
-    }
-    body {
-      font-weight: 400;
-      letter-spacing: 0;
-    }
-    /* Display & headings — Courier Prime Bold */
-    h1, h2, h3, h4,
-    .hero h1, .section-head h2, .service h3, .fit-intro h2, .contact h2,
-    .about-band h2, .portfolio-group h3, .tile-body h3, .browser-head, .browser-mark,
-    .wordmark-main, .wordmark-sub,
-    .fit-item strong, .step h3,
-    strong, b {
-      font-weight: 700 !important;
-    }
-    /* Buttons, nav and labels — bold typewriter, like stamped type */
-    .btn, nav a, .section-index, .service-number, .service-fit,
-    .field label, .availability, .marquee, .tile-meta, .tile-tags li,
-    .about-contact, .email-link, .tile-link, .back-link {
-      font-weight: 700 !important;
-    }
-    /* Courier is wider than the previous sans/serif, so ease the tight
-       negative tracking and trim display sizes a touch — otherwise
-       monospace headings overflow their lines. Layout stays the same. */
-    .hero h1 {
-      font-size: clamp(2.55rem, 5.6vw, 5.35rem) !important;
-      line-height: 1.02 !important;
-      letter-spacing: -0.015em !important;
-    }
-    .hero h1 em { font-style: italic; }
-    .section-head h2 {
-      font-size: clamp(1.85rem, 3.7vw, 3.55rem) !important;
-      line-height: 1.08 !important;
-      letter-spacing: -0.01em !important;
-    }
-    .service h3 {
-      font-size: clamp(1.55rem, 2.9vw, 2.65rem) !important;
-      line-height: 1.08 !important;
-      letter-spacing: -0.01em !important;
-    }
-    .fit-intro h2 {
-      font-size: clamp(2rem, 4.2vw, 3.9rem) !important;
-      line-height: 1.06 !important;
-      letter-spacing: -0.01em !important;
-    }
-    .contact h2 {
-      font-size: clamp(1.95rem, 3.9vw, 3.85rem) !important;
-      line-height: 1.06 !important;
-      letter-spacing: -0.01em !important;
-    }
-    .about-band h2 {
-      font-size: clamp(2.1rem, 4.7vw, 4.15rem) !important;
-      line-height: 1.04 !important;
-      letter-spacing: -0.01em !important;
-    }
-    .portfolio-group h3 {
-      font-size: clamp(1.45rem, 2.6vw, 2.2rem) !important;
-      line-height: 1.1 !important;
-      letter-spacing: -0.01em !important;
-    }
-    .wordmark-main {
-      font-size: 1.22rem;
-      letter-spacing: 0.01em;
-    }
-    .wordmark-sub {
-      font-size: 0.66rem;
-      letter-spacing: 0.18em;
-    }
-    .step h3 {
-      font-size: 1.28rem !important;
-      letter-spacing: 0 !important;
-    }
-    .fit-item strong { letter-spacing: 0 !important; }
-    .tile-body h3 { letter-spacing: -0.005em !important; }
-    /* Body copy stays Regular — a fraction more line-height helps
-       monospace read cleanly at small sizes. */
-    .hero-copy p, .service p, .fit-intro p, .fit-item p,
-    .contact-copy p, .about-copy p, .portfolio-group-head p,
-    .tile-body p, .audience-grid span {
-      font-weight: 400;
-      line-height: 1.62;
-    }
-    @media (max-width: 680px) {
-      .hero h1 { font-size: clamp(2.35rem, 11.5vw, 3.9rem) !important; }
-      .wordmark-main { font-size: 1.08rem; }
-      .wordmark-sub { font-size: 0.6rem; letter-spacing: 0.15em; }
-    }
-    @media (max-width: 560px) {
-      .hero h1 { font-size: clamp(2.15rem, 11vw, 3.4rem) !important; }
-    }
-  </style>
-  <style>
-    /* Type scale-up — Courier Prime renders smaller than the fonts it
-       replaced, so every size on the site steps up. Nearly all type
-       here is set in rem, so raising the root size carries headings,
-       body copy, nav, buttons and labels up together and keeps their
-       proportions; the px-set body size is raised to match. The hero
-       headline's measure widens a touch so its first line still fits
-       on one line at the larger size. */
-    html { font-size: 18px; }
-    body { font-size: 18px; }
-    .hero h1 { max-width: 1200px; }
-    @media (max-width: 560px) {
-      html { font-size: 17px; }
-      body { font-size: 17px; }
-    }
-  </style>
 </head>
 <body>
   <canvas id="dot-field" aria-hidden="true"></canvas>
   <header class="wrap topbar">
-    <a class="wordmark" href="#home" aria-label="B.W.PROJECT — Marketing and Media — home"><span class="wordmark-main">B.W.PROJECT</span><span class="wordmark-sub">MARKETING AND MEDIA</span></a>
+    <a class="wordmark" href="#home" aria-label="B.W. PROJECT — Marketing and Media — home"><span class="wordmark-main">B.W. PROJECT</span><span class="wordmark-sub">MARKETING AND MEDIA</span></a>
     <div class="topbar-right">
       <div class="availability"><span class="dot" aria-hidden="true"></span>Available for new projects</div>
       <nav aria-label="Primary navigation">
