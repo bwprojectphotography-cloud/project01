@@ -1500,6 +1500,71 @@
       box-shadow: 0 0 0 4px color-mix(in srgb, #22c55e 20%, transparent);
     }
   </style>
+
+  <style>
+    /* Brand Work — portrait gallery inside Portfolio. Tiles are capped
+       (max 520px, 3 across desktop / 2 on mobile) and not clickable:
+       no lightbox or zoom, so the compressed copies are never shown
+       larger than they can hold. Full frame shown with contain. */
+    .brand-work { margin-bottom: clamp(56px, 7vw, 88px); padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--line); }
+    .brand-work-head { margin-bottom: clamp(26px, 4vw, 40px); }
+    .brand-work-head .section-index { color: var(--accent); margin-bottom: 12px; }
+    .brand-work-head h3 {
+      margin: 0 0 10px;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+    .brand-work-head p { margin: 0; max-width: 560px; color: var(--muted); font-size: .98rem; line-height: 1.65; }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 520px));
+      gap: clamp(12px, 2vw, 20px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .brand-tile {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .brand-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .brand-tile figcaption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(16, 16, 17, .85);
+      color: #f2f2ee;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .brand-tile figcaption::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
+    @media (max-width: 1020px) {
+      .brand-grid { grid-template-columns: repeat(2, minmax(0, 520px)); }
+    }
+    @media (max-width: 680px) {
+      .brand-grid { gap: 10px; }
+      .brand-tile figcaption { left: 8px; bottom: 8px; padding: 5px 8px; font-size: .58rem; }
+    }
+  </style>
 </head>
 <body>
   <canvas id="dot-field" aria-hidden="true"></canvas>
@@ -1587,7 +1652,7 @@
         </article>
 
         <article class="service">
-          <span class="frame frame-32 service-photo"><img src="assets/screenshot-of-the-guadalupe-clean-co-website-designed-and-built-by-project-01.jpg" alt="Screenshot of the Guadalupe Clean Co website, designed and built by B.W. PROJECT" width="1905" height="870" loading="lazy" style="object-position: top center" /></span>
+          <span class="frame frame-32 service-photo"><img src="assets/screenshot-of-the-guadalupe-clean-co-website-designed-and-built-by-b-w-project.jpg" alt="Screenshot of the Guadalupe Clean Co website, designed and built by B.W. PROJECT" width="1905" height="870" loading="lazy" style="object-position: top center" /></span>
           <div class="service-number">WEB / 03</div>
 
           <div class="service-bottom">
@@ -1670,11 +1735,53 @@
         </div>
       </div>
       <div class="wrap section about-body">
+        <div class="brand-work" aria-labelledby="brand-work-title">
+          <div class="brand-work-head">
+            <div class="section-index">Photography</div>
+            <h3 id="brand-work-title">Brand Work</h3>
+            <p>Portrait and clothing work for small brands.</p>
+          </div>
+          <ul class="brand-grid">
+          <li><figure class="brand-tile"><img src="assets/portrait-in-orange-clothing-against-an-orange-studio-backdrop.jpg" alt="Portrait in orange clothing against an orange studio backdrop" width="800" height="800" loading="lazy" draggable="false">
+              <figcaption>Score Clothing</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/seated-portrait-in-orange-clothing-against-an-orange-studio-backdrop.jpg" alt="Seated portrait in orange clothing against an orange studio backdrop" width="800" height="800" loading="lazy" draggable="false">
+              <figcaption>Score Clothing</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-yellow-sweatshirt-against-a-tan-backdrop.jpg" alt="Portrait wearing a yellow sweatshirt against a tan backdrop" width="800" height="1000" loading="lazy" draggable="false">
+              <figcaption>Lumber Studios</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/collage-of-portraits-wearing-a-black-leather-jacket.jpg" alt="Collage of portraits wearing a black leather jacket" width="800" height="1000" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-and-red-jacket-outdoors.jpg" alt="Portrait wearing a black and red jacket outdoors" width="800" height="1000" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-and-red-jacket-in-a-station.jpg" alt="Portrait wearing a black and red jacket in a station" width="800" height="1000" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-blazer.jpg" alt="Portrait wearing a black blazer" width="800" height="999" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-lit-in-red-light.jpg" alt="Portrait lit in red light" width="800" height="999" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-lying-in-the-grass-wearing-a-rust-colored-top.jpg" alt="Portrait lying in the grass wearing a rust-colored top" width="800" height="800" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-hat-and-graphic-t-shirt-outdoors.jpg" alt="Portrait wearing a black hat and graphic t-shirt outdoors" width="800" height="980" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-lying-in-grass-wearing-a-white-dress.jpg" alt="Portrait lying in grass wearing a white dress" width="800" height="800" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/black-and-white-collage-of-portraits.jpg" alt="Black-and-white collage of portraits" width="800" height="800" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-white-sweater-among-autumn-leaves.jpg" alt="Portrait wearing a white sweater among autumn leaves" width="800" height="998" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-in-window-light-wearing-a-green-sweater.jpg" alt="Portrait in window light wearing a green sweater" width="800" height="638" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-in-a-light-dress-seated-by-a-chain-link-fence.jpg" alt="Portrait in a light dress seated by a chain-link fence" width="800" height="1000" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-magenta-sweater-in-a-diner-booth.jpg" alt="Portrait wearing a magenta sweater in a diner booth" width="800" height="800" loading="lazy" draggable="false">
+              <figcaption>The Vintage Library</figcaption></figure></li>
+          </ul>
+        </div>
+
         <ul class="project-grid">
           <li class="project-tile">
             <div class="tile-visual tile-visual--guadalupe">
               <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>guadalupe-clean-co</em></div>
-              <img class="guad-screenshot" src="assets/screenshot-of-the-guadalupe-clean-co-website-designed-and-built-by-project-01.jpg" alt="Screenshot of the Guadalupe Clean Co website homepage — “A home that sparkles” over a pink picnic gingham background, with the call button and flat-rate prices button" width="1905" height="870" loading="lazy">
+              <img class="guad-screenshot" src="assets/screenshot-of-the-guadalupe-clean-co-website-designed-and-built-by-b-w-project.jpg" alt="Screenshot of the Guadalupe Clean Co website homepage — “A home that sparkles” over a pink picnic gingham background, with the call button and flat-rate prices button" width="1905" height="870" loading="lazy">
             </div>
             <div class="tile-body">
               <div class="tile-meta"><span>Website</span><span class="tile-status">Live</span></div>
@@ -1713,6 +1820,7 @@
             <strong>Project.06</strong>
           </li>
         </ul>
+
 
         <div class="portfolio-cta">
           <a class="btn secondary" href="#home">Back to home</a>
