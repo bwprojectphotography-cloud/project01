@@ -1505,7 +1505,8 @@
     /* Brand Work — portrait gallery inside Portfolio. Tiles are capped
        (max 520px, 3 across desktop / 2 on mobile) and not clickable:
        no lightbox or zoom, so the compressed copies are never shown
-       larger than they can hold. Full frame shown with contain. */
+       larger than they can hold. Photos are pre-cropped to 4:5 with
+       any baked-in borders removed, and fill the tile edge to edge. */
     .brand-work { margin-bottom: clamp(56px, 7vw, 88px); padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--line); }
     .brand-work-head { margin-bottom: clamp(26px, 4vw, 40px); }
     .brand-work-head .section-index { color: var(--accent); margin-bottom: 12px; }
@@ -1539,7 +1540,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       user-select: none;
       -webkit-user-drag: none;
     }
@@ -1563,6 +1564,61 @@
     @media (max-width: 680px) {
       .brand-grid { gap: 10px; }
       .brand-tile figcaption { left: 8px; bottom: 8px; padding: 5px 8px; font-size: .58rem; }
+    }
+  </style>
+  <style>
+    /* Portfolio — listings & local spaces gallery, and the standalone
+       website tile. Same full-bleed treatment as Brand Work: uniform
+       tiles, photos fill edge to edge, category label on the photo. */
+    .spaces-work { margin-bottom: clamp(56px, 7vw, 88px); padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--line); }
+    .space-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 520px));
+      gap: clamp(12px, 2vw, 20px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .space-tile {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .space-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .space-tile figcaption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(16, 16, 17, .85);
+      color: #f2f2ee;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .space-tile figcaption::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
+    /* One shipped website, shown by itself at tile width */
+    .project-grid { grid-template-columns: minmax(0, 520px); }
+    @media (max-width: 1020px) {
+      .space-grid { grid-template-columns: repeat(2, minmax(0, 520px)); }
+    }
+    @media (max-width: 680px) {
+      .space-grid { gap: 10px; }
+      .space-tile figcaption { left: 8px; bottom: 8px; padding: 5px 8px; font-size: .58rem; }
+    }
+    @media (max-width: 620px) {
+      .project-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1669,17 +1725,6 @@
         </article>
       </div>
 
-      <div class="re-gallery">
-        <figure>
-          <span class="frame frame-gallery"><img src="assets/living-room-with-a-sectional-sofa-and-built-in-shelves.jpg" alt="Living room with a sectional sofa and built-in shelves" width="1600" height="1068" loading="lazy" /></span>
-        </figure>
-        <figure>
-          <span class="frame frame-gallery"><img src="assets/blue-house-exterior-with-a-front-porch.jpg" alt="Blue house exterior with a front porch" width="1200" height="800" loading="lazy" /></span>
-        </figure>
-        <figure>
-          <span class="frame frame-gallery"><img src="assets/bungalow-exterior-with-a-brick-driveway.jpg" alt="Bungalow exterior with a brick driveway" width="1200" height="800" loading="lazy" /></span>
-        </figure>
-      </div>
     </section>
     </div>
 
@@ -1696,8 +1741,8 @@
       <div class="about-grid">
         <div class="about-copy">
           <p>I run B.W. PROJECT — Marketing and Media, a one-person studio making video, photography and websites for Chicago's small businesses and real estate listings — the creative work owners hand off so they can focus on the business itself.</p>
-          <p>Marketing is my day job and my background. I'm a Business Development Representative at Groupon, where I work with local beauty and wellness businesses — building their campaigns, structuring their deals, negotiating pricing, and getting them live and selling. In Q3 2026, I drove $69,322 in gross profit across 52 merchants launched — at that pace, over $277,000 a year for small businesses through Groupon. I know what makes a local offer actually sell, because I build offers for a living.</p>
-          <p>Before Groupon, I worked in Chicago real estate as a leasing agent — at Fulton Grace Realty and at Becovic Management Group. I showed apartments across the city, worked with landlords and renters, and learned what actually makes a place lease: the light, the layout, the first photo. That's what I bring to real estate media now. I shoot listings the way a leasing agent sees them, because I've been the one standing in the unit with the renter.</p>
+          <p>Marketing is my day job and my background. I'm a Business Development Representative at Groupon, where I work with local beauty and wellness businesses — building their campaigns, structuring their deals, negotiating pricing, and getting them live and selling. I know what makes a local offer actually sell, because I build offers for a living.</p>
+          <p>Before Groupon, I worked in Chicago real estate as a leasing agent — at Fulton Grace Realty and at Becovic Management Group. I showed apartments across the city, worked with landlords and renters, and learned what actually makes a place lease: the light, the layout, the first photo. I know what makes a listing photo work, because I've watched renters decide from one. That's what I bring to real estate media now. I shoot listings the way a leasing agent sees them, because I've been the one standing in the unit with the renter.</p>
           <p>Photography is the other half. I've been shooting for about ten years — street photography, mostly, under B.W. PROJECT — and I published my first photography book, <em>Apollo</em>. My current book, <em>In Between</em>, is in progress.</p>
           <p>B.W. PROJECT is where the two meet: marketing that knows how to sell, and photography that knows how to see. Video, photo and websites for shops, salons, restaurants, real estate and local services — hand me the creative, and get back to running your business.</p>
           <div class="about-contact">
@@ -1709,10 +1754,9 @@
         </div>
         <div class="about-side">
           <ul class="about-facts">
-            <li><span>Day job</span><span>Business Development Rep, Groupon</span></li>
-            <li><span>Q3 2026</span><span>52 merchants launched</span></li>
-            <li><span>Gross profit (Q3 2026)</span><span>$69,322</span></li>
             <li><span>Behind the camera</span><span>~10 years shooting</span></li>
+            <li><span>Background</span><span>Chicago leasing agent</span></li>
+            <li><span>Day job</span><span>Business Development Rep, Groupon</span></li>
             <li><span>Published</span><span><em>Apollo</em> — first photo book</span></li>
             <li><span>In progress</span><span><em>In Between</em></span></li>
           </ul>
@@ -1742,41 +1786,54 @@
             <p>Portrait and clothing work for small brands.</p>
           </div>
           <ul class="brand-grid">
-          <li><figure class="brand-tile"><img src="assets/portrait-in-orange-clothing-against-an-orange-studio-backdrop.jpg" alt="Portrait in orange clothing against an orange studio backdrop" width="800" height="800" loading="lazy" draggable="false">
+          <li><figure class="brand-tile"><img src="assets/portrait-in-orange-clothing-against-an-orange-studio-backdrop.jpg" alt="Portrait in orange clothing against an orange studio backdrop" width="758" height="946" loading="lazy" draggable="false">
               <figcaption>Score Clothing</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/seated-portrait-in-orange-clothing-against-an-orange-studio-backdrop.jpg" alt="Seated portrait in orange clothing against an orange studio backdrop" width="800" height="800" loading="lazy" draggable="false">
-              <figcaption>Score Clothing</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-yellow-sweatshirt-against-a-tan-backdrop.jpg" alt="Portrait wearing a yellow sweatshirt against a tan backdrop" width="800" height="1000" loading="lazy" draggable="false">
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-yellow-anti-sweatshirt-against-a-tan-backdrop.jpg" alt="Portrait wearing a yellow “anti.” sweatshirt against a tan backdrop" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>Lumber Studios</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/collage-of-portraits-wearing-a-black-leather-jacket.jpg" alt="Collage of portraits wearing a black leather jacket" width="800" height="1000" loading="lazy" draggable="false">
-              <figcaption>The Vintage Library</figcaption></figure></li>
           <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-and-red-jacket-outdoors.jpg" alt="Portrait wearing a black and red jacket outdoors" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
           <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-and-red-jacket-in-a-station.jpg" alt="Portrait wearing a black and red jacket in a station" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-blazer.jpg" alt="Portrait wearing a black blazer" width="800" height="999" loading="lazy" draggable="false">
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-blazer.jpg" alt="Portrait wearing a black blazer" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-lit-in-red-light.jpg" alt="Portrait lit in red light" width="800" height="999" loading="lazy" draggable="false">
+          <li><figure class="brand-tile"><img src="assets/portrait-lying-in-the-grass-wearing-a-rust-colored-top.jpg" alt="Portrait lying in the grass wearing a rust-colored top" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-lying-in-the-grass-wearing-a-rust-colored-top.jpg" alt="Portrait lying in the grass wearing a rust-colored top" width="800" height="800" loading="lazy" draggable="false">
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-hat-and-graphic-t-shirt-outdoors.jpg" alt="Portrait wearing a black hat and graphic t-shirt outdoors" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-black-hat-and-graphic-t-shirt-outdoors.jpg" alt="Portrait wearing a black hat and graphic t-shirt outdoors" width="800" height="980" loading="lazy" draggable="false">
-              <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-lying-in-grass-wearing-a-white-dress.jpg" alt="Portrait lying in grass wearing a white dress" width="800" height="800" loading="lazy" draggable="false">
-              <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/black-and-white-collage-of-portraits.jpg" alt="Black-and-white collage of portraits" width="800" height="800" loading="lazy" draggable="false">
-              <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-white-sweater-among-autumn-leaves.jpg" alt="Portrait wearing a white sweater among autumn leaves" width="800" height="998" loading="lazy" draggable="false">
-              <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-in-window-light-wearing-a-green-sweater.jpg" alt="Portrait in window light wearing a green sweater" width="800" height="638" loading="lazy" draggable="false">
+          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-white-sweater-among-autumn-leaves.jpg" alt="Portrait wearing a white sweater among autumn leaves" width="800" height="1000" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
           <li><figure class="brand-tile"><img src="assets/portrait-in-a-light-dress-seated-by-a-chain-link-fence.jpg" alt="Portrait in a light dress seated by a chain-link fence" width="800" height="1000" loading="lazy" draggable="false">
-              <figcaption>The Vintage Library</figcaption></figure></li>
-          <li><figure class="brand-tile"><img src="assets/portrait-wearing-a-magenta-sweater-in-a-diner-booth.jpg" alt="Portrait wearing a magenta sweater in a diner booth" width="800" height="800" loading="lazy" draggable="false">
               <figcaption>The Vintage Library</figcaption></figure></li>
           </ul>
         </div>
 
+        <div class="spaces-work" aria-labelledby="spaces-work-title">
+          <div class="brand-work-head">
+            <div class="section-index">Real estate / interiors</div>
+            <h3 id="spaces-work-title">Listings &amp; Local Spaces</h3>
+            <p>Listing photos and interiors — homes, restaurants, salons and shops, shot the way a customer sees them first.</p>
+          </div>
+          <ul class="space-grid">
+          <li><figure class="space-tile"><img src="assets/living-room-with-a-sectional-sofa-and-built-in-shelves.jpg" alt="Living room with a sectional sofa and built-in shelves" width="1600" height="1068" loading="lazy">
+              <figcaption>Real estate listing</figcaption></figure></li>
+          <li><figure class="space-tile"><img src="assets/blue-house-exterior-with-a-front-porch.jpg" alt="Blue house exterior with a front porch" width="1200" height="800" loading="lazy">
+              <figcaption>Real estate listing</figcaption></figure></li>
+          <li><figure class="space-tile"><img src="assets/bungalow-exterior-with-a-brick-driveway.jpg" alt="Bungalow exterior with a brick driveway" width="1200" height="800" loading="lazy">
+              <figcaption>Real estate listing</figcaption></figure></li>
+          <li><figure class="space-tile"><img src="assets/warm-restaurant-dining-room-with-wooden-tables-set-for-service-by-tall-windows.jpg" alt="Warm restaurant dining room with wooden tables set for service by tall windows" width="1200" height="800" loading="lazy">
+              <figcaption>Restaurant interior</figcaption></figure></li>
+          <li><figure class="space-tile"><img src="assets/barbershop-interior-with-exposed-brick-mirrors-and-vintage-barber-chairs.jpg" alt="Barbershop interior with exposed brick, mirrors and vintage barber chairs" width="1200" height="801" loading="lazy">
+              <figcaption>Barbershop interior</figcaption></figure></li>
+          <li><figure class="space-tile"><img src="assets/wide-view-of-a-barbershop-interior-with-brick-walls-and-barber-chairs.jpg" alt="Wide view of a barbershop interior with brick walls and barber chairs" width="1200" height="801" loading="lazy">
+              <figcaption>Barbershop interior</figcaption></figure></li>
+          </ul>
+        </div>
+
+        <div class="brand-work-head">
+          <div class="section-index">Web</div>
+          <h3>Websites</h3>
+          <p>Designed, built and live.</p>
+        </div>
         <ul class="project-grid">
           <li class="project-tile">
             <div class="tile-visual tile-visual--guadalupe">
@@ -1798,26 +1855,6 @@
               </dl>
               <a class="tile-link" href="https://bwprojectphotography-cloud.github.io/guadalupe-clean-co/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">→</span></a>
             </div>
-          </li>
-          <li class="project-tile project-slot">
-            <span class="slot-plus" aria-hidden="true">+</span>
-            <strong>Project.02</strong>
-          </li>
-          <li class="project-tile project-slot">
-            <span class="slot-plus" aria-hidden="true">+</span>
-            <strong>Project.03</strong>
-          </li>
-          <li class="project-tile project-slot">
-            <span class="slot-plus" aria-hidden="true">+</span>
-            <strong>Project.04</strong>
-          </li>
-          <li class="project-tile project-slot">
-            <span class="slot-plus" aria-hidden="true">+</span>
-            <strong>Project.05</strong>
-          </li>
-          <li class="project-tile project-slot">
-            <span class="slot-plus" aria-hidden="true">+</span>
-            <strong>Project.06</strong>
           </li>
         </ul>
 
